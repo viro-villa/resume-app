@@ -54,4 +54,22 @@ export interface ResumeConfig {
   fontFamily: FontFamily;
 }
 
-export interface ResumeStore extends ResumeData, ResumeConfig {}
+export interface ResumeStore extends ResumeData, ResumeConfig {
+  updatePersonalInfo: (updates: Partial<PersonalInfo>) => void;
+  updateSummary: (summary: string) => void;
+  addExperience: () => void;
+  updateExperience: (id: string, updates: Partial<Experience>) => void;
+  removeExperience: (id: string) => void;
+  addEducation: () => void;
+  updateEducation: (id: string, updates: Partial<Education>) => void;
+  removeEducation: (id: string) => void;
+  updateSkills: (skills: string[]) => void;
+  addProject: () => void;
+  updateProject: (id: string, updates: Partial<Project>) => void;
+  removeProject: (id: string) => void;
+  setTemplate: (template: TemplateType) => void;
+  setAccentColor: (accentColor: string) => void;
+  setFontFamily: (fontFamily: FontFamily) => void;
+  loadResume: (data: Partial<ResumeData & ResumeConfig>) => void;
+  resetResume: () => void;
+}
